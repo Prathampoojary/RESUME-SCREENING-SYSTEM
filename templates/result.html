@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Resume Screening Results</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+</head>
+
+<body class="bg-light">
+
+    <div class="container mt-5 mb-5">
+
+        <div class="card shadow-lg p-5">
+
+            <!-- TITLE -->
+
+            <h1 class="text-center text-success mb-5">
+
+                Resume Screening Results
+
+            </h1>
+
+
+            <!-- TABLE -->
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover align-middle">
+
+                    <thead class="table-dark">
+
+                        <tr>
+
+                            <th>Rank</th>
+                            <th>Resume Name</th>
+                            <th>Match Percentage</th>
+                            <th>Matched Skills</th>
+                            <th>Missing Skills</th>
+                            <th>Recommendation</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for result in results %}
+
+                        <tr>
+
+                            <!-- RANK -->
+
+                            <td>
+
+                                {{ loop.index }}
+
+                            </td>
+
+                            <!-- FILE NAME -->
+
+                            <td>
+
+                                {{ result.filename }}
+
+                            </td>
+
+                            <!-- MATCH SCORE -->
+
+                            <td>
+
+                                <strong>
+
+                                    {{ result.match_percentage }}%
+
+                                </strong>
+
+                            </td>
+
+                            <!-- MATCHED SKILLS -->
+
+                            <td>
+
+                                {% if result.matched_skills %}
+
+                                    {% for skill in result.matched_skills %}
+
+                                        <span class="badge bg-success m-1">
+
+                                            {{ skill }}
+
+                                        </span>
+
+                                    {% endfor %}
+
+                                {% else %}
+
+                                    <span class="text-danger">
+
+                                        No Matching Skills
+
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <!-- MISSING SKILLS -->
+
+                            <td>
+
+                                {% if result.missing_skills %}
+
+                                    {% for skill in result.missing_skills %}
+
+                                        <span class="badge bg-danger m-1">
+
+                                            {{ skill }}
+
+                                        </span>
+
+                                    {% endfor %}
+
+                                {% else %}
+
+                                    <span class="text-success">
+
+                                        No Missing Skills
+
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <!-- RECOMMENDATION -->
+
+                            <td>
+
+                                {% if result.recommendation == "Selected" %}
+
+                                    <span class="badge bg-success p-2">
+
+                                        ✅ Selected
+
+                                    </span>
+
+                                {% elif result.recommendation == "Consider" %}
+
+                                    <span class="badge bg-warning text-dark p-2">
+
+                                        ⚠ Consider
+
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge bg-danger p-2">
+
+                                        ❌ Rejected
+
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- GRAPH SECTION -->
+
+            <div class="mt-5 text-center">
+
+                <h2 class="mb-5">
+
+                    Candidate Similarity Score
+
+                </h2>
+
+                <div class="d-flex justify-content-center">
+
+                    <!-- GRAPH AREA -->
+
+                    <div style="
+                        position:relative;
+                        width:400px;
+                        height:350px;
+                        border-left:3px solid black;
+                        border-bottom:3px solid black;
+                    ">
+
+                        <!-- Y AXIS LABELS -->
+
+                        {% for i in range(0, 101, 10) %}
+
+                        <div style="
+                            position:absolute;
+                            left:-45px;
+                            bottom:{{ i * 3 }}px;
+                            font-size:14px;
+                        ">
+
+                            {{ i }}
+
+                        </div>
+
+                        <!-- HORIZONTAL GRID LINES -->
+
+                        <div style="
+                            position:absolute;
+                            left:0;
+                            bottom:{{ i * 3 }}px;
+                            width:100%;
+                            border-top:1px solid #ddd;
+                        ">
+                        </div>
+
+                        {% endfor %}
+
+                        <!-- BAR -->
+
+                        <div style="
+                            position:absolute;
+                            bottom:0;
+                            left:140px;
+                            width:100px;
+                            height: {{ results[0].match_percentage * 3 }}px;
+                            background: linear-gradient(to top, #00c853, #69f0ae);
+                            border-radius:12px 12px 0 0;
+                            box-shadow:0 4px 15px rgba(0,0,0,0.2);
+                            transition:1s;
+                        ">
+                        </div>
+
+                        <!-- X AXIS VALUES -->
+
+                        {% for i in range(0, 101, 10) %}
+
+                        <div style="
+                            position:absolute;
+                            bottom:-35px;
+                            left:{{ i * 3 }}px;
+                            font-size:12px;
+                        ">
+
+                            {{ i }}
+
+                        </div>
+
+                        {% endfor %}
+
+                        <!-- X AXIS LABEL -->
+
+                        <div style="
+                            position:absolute;
+                            bottom:-65px;
+                            left:145px;
+                            font-weight:bold;
+                        ">
+
+                            Resume
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- SCORE TEXT -->
+
+                <div class="fw-bold fs-3 mt-5 text-success">
+
+                    {{ results[0].match_percentage }}%
+
+                </div>
+
+            </div>
+
+
+            <!-- BACK BUTTON -->
+
+            <a href="/"
+               class="btn btn-primary mt-5">
+
+                Upload More Resumes
+
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
